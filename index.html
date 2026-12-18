@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary 24.5.2022 - 24.12.2026</title>
+    <style>
+        :root {
+            --bg-1: #fff3f6;
+            --bg-2: #ffe3eb;
+            --card: rgba(255, 255, 255, 0.94);
+            --accent: #c92a63;
+            --accent-deep: #961946;
+            --ink: #3c222e;
+            --muted: #866071;
+            --border: #f2cfd9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+            font-family: "Myanmar Text", "Pyidaungsu", system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 620px;
+            background: var(--card);
+            border-radius: 26px;
+            padding: 32px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 22px 54px rgba(150, 25, 70, 0.12);
+        }
+
+        /* Lock Screen */
+        .lock-screen {
+            text-align: center;
+            padding: 16px 6px;
+        }
+
+        .pill {
+            display: inline-block;
+            background: #ffe5ed;
+            color: var(--accent);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            color: var(--accent-deep);
+        }
+
+        .lead {
+            margin: 0 0 22px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .code-input {
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+            font-size: 1.35rem;
+            letter-spacing: 0.12em;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 2px solid #ecc2d0;
+            background: #fff;
+            color: var(--accent-deep);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            outline: none;
+        }
+
+        .code-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(201, 42, 99, 0.12);
+        }
+
+        .shake {
+            animation: shakeX 0.36s ease;
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .unlock-btn {
+            display: block;
+            margin: 18px auto 0;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), #df477b);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 13px 32px;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 12px 24px rgba(201, 42, 99, 0.24);
+        }
+
+        .hint {
+            margin-top: 12px;
+            min-height: 24px;
+            font-size: 0.92rem;
+            color: var(--accent);
+        }
+
+        /* Unlocked Anniversary Page */
+        .anniversary-screen {
+            display: none;
+            animation: fadeUp 0.55s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .date-tag {
+            background: #fff1f5;
+            border: 1px solid var(--border);
+            color: var(--accent-deep);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .message-card {
+            background: #fff9fb;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px 22px;
+        }
+
+        .message-card h2 {
+            margin: 0 0 12px;
+            font-size: 1.35rem;
+            color: var(--accent-deep);
+        }
+
+        .message-card p {
+            margin: 0 0 14px;
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .message-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Days Together Counter */
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .counter-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 8px;
+            text-align: center;
+        }
+
+        .counter-num {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .counter-label {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .total-days-note {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        /* Scratch-Off Card */
+        .scratch-section {
+            margin-top: 22px;
+            background: #fff9fb;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px;
+        }
+
+        .scratch-title {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            color: var(--accent-deep);
+        }
+
+        .scratch-wrap {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 132px;
+            border: 1px dashed #e3a7bc;
+        }
+
+        .scratch-under {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .scratch-under strong {
+            color: var(--accent-deep);
+            font-size: 1.12rem;
+        }
+
+        .scratch-under span {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        canvas#scratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .footer-row {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chip-btn {
+            border: 1px solid #e9c3d0;
+            background: #fff;
+            color: var(--accent-deep);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .chip-btn:hover {
+            background: #fff3f7;
+        }
+
+        @media (max-width: 520px) {
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <!-- Anniversary Lock Screen -->
+        <section class="lock-screen" id="lockScreen">
+            <div class="pill">Anniversary Lock</div>
+            <h1>24.5.2022</h1>
+            <p class="lead">အထဲက အမှတ်တရစာမျက်နှာကို ဖွင့်ဖို့ <strong>24.5.2022</strong> ရိုက်ထည့်ပေးပါ။</p>
+
+            <input
+                type="text"
+                id="passcodeInput"
+                class="code-input"
+                placeholder="24.5.2022"
+                autocomplete="off"
+            >
+            <button type="button" class="unlock-btn" id="unlockBtn">သော့ဖွင့်မယ်</button>
+            <div class="hint" id="hintText"></div>
+        </section>
+
+        <!-- Unlocked Anniversary Content -->
+        <section class="anniversary-screen" id="anniversaryScreen">
+            <div class="top-meta">
+                <span class="date-tag">24.5.2022 — 24.12.2026</span>
+            </div>
+
+            <section class="message-card">
+                <h2>အတူတူ ဖြတ်သန်းခဲ့တဲ့ နေ့ရက်တွေ</h2>
+                <p><strong>24.5.2022</strong> ကနေ <strong>24.12.2026</strong> အထိ ကိုယ့်ဘေးမှာ အတူတူ ရှိနေပေးခဲ့တဲ့အတွက် အရမ်းကျေးဇူးတင်ပါတယ်။</p>
+                <p>စကားများတဲ့နေ့တွေ၊ ရယ်မောခဲ့ရတဲ့ ညနေခင်းတွေ၊ အသေးအဖွဲ အမှတ်တရလေးတွေအားလုံးကို အမြဲတန်ဖိုးထားတယ်။</p>
+                <p>နောက်ထပ်နှစ်တွေမှာလည်း ဒီလိုပဲ လက်တွဲပြီး ဆက်လျှောက်သွားချင်တယ်။</p>
+            </section>
+
+            <div class="counter-grid">
+                <div class="counter-box">
+                    <span class="counter-num" id="yearsCount">0</span>
+                    <span class="counter-label">နှစ်</span>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-num" id="monthsCount">0</span>
+                    <span class="counter-label">လ</span>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-num" id="daysCount">0</span>
+                    <span class="counter-label">ရက်</span>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-num" id="totalDaysCount">0</span>
+                    <span class="counter-label">စုစုပေါင်းရက်</span>
+                </div>
+            </div>
+            <p class="total-days-note">24.5.2022 မှ 24.12.2026 အထိ တွက်ချက်မှု</p>
+
+            <section class="scratch-section">
+                <h2 class="scratch-title">လျှို့ဝှက်ကတ်ကို လက်နဲ့ / Mouse နဲ့ ခြစ်ကြည့်ပါ</h2>
+                <div class="scratch-wrap">
+                    <div class="scratch-under">
+                        <strong>24.5.2022 — 24.12.2026</strong>
+                        <span>နောက်ထပ်နှစ်တွေမှာလည်း ဒီလိုပဲ ချစ်သွားမယ်နော်။</span>
+                    </div>
+                    <canvas id="scratchCanvas"></canvas>
+                </div>
+            </section>
+
+            <div class="footer-row">
+                <button type="button" class="chip-btn" id="resetScratchBtn">ကတ်ပြန်ပိတ်မယ်</button>
+                <button type="button" class="chip-btn" id="lockAgainBtn">Lock ပြန်တင်မယ်</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const REQUIRED_CODE = "24.5.2022";
+        const START_DATE = new Date(2022, 4, 24); // 24 May 2022
+        const TARGET_ANNIVERSARY = new Date(2026, 11, 24); // 24 Dec 2026
+
+        const lockScreen = document.getElementById("lockScreen");
+        const anniversaryScreen = document.getElementById("anniversaryScreen");
+        const passcodeInput = document.getElementById("passcodeInput");
+        const unlockBtn = document.getElementById("unlockBtn");
+        const hintText = document.getElementById("hintText");
+        const lockAgainBtn = document.getElementById("lockAgainBtn");
+
+        const canvas = document.getElementById("scratchCanvas");
+        const ctx = canvas.getContext("2d");
+        const resetScratchBtn = document.getElementById("resetScratchBtn");
+        let isScratching = false;
+
+        function updateCounter() {
+            const now = new Date();
+            const endRef = now >= TARGET_ANNIVERSARY ? TARGET_ANNIVERSARY : now;
+
+            const diffMs = Math.max(0, endRef - START_DATE);
+            const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            let years = endRef.getFullYear() - START_DATE.getFullYear();
+            let months = endRef.getMonth() - START_DATE.getMonth();
+            let days = endRef.getDate() - START_DATE.getDate();
+
+            if (days < 0) {
+                months -= 1;
+                const prevMonthLastDay = new Date(endRef.getFullYear(), endRef.getMonth(), 0).getDate();
+                days += prevMonthLastDay;
+            }
+            if (months < 0) {
+                years -= 1;
+                months += 12;
+            }
+
+            document.getElementById("yearsCount").textContent = Math.max(0, years);
+            document.getElementById("monthsCount").textContent = Math.max(0, months);
+            document.getElementById("daysCount").textContent = Math.max(0, days);
+            document.getElementById("totalDaysCount").textContent = totalDays;
+        }
+
+        function initScratchCard() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = Math.max(1, Math.floor(rect.width));
+            canvas.height = Math.max(1, Math.floor(rect.height));
+
+            ctx.globalCompositeOperation = "source-over";
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#c92a63");
+            grad.addColorStop(1, "#e86393");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "600 16px 'Myanmar Text', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("ဒီနေရာကို ခြစ်ကြည့်ပါ", canvas.width / 2, canvas.height / 2);
+        }
+
+        function scratchAt(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(x, y, 24, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function unlockPage() {
+            if (passcodeInput.value.trim() === REQUIRED_CODE) {
+                hintText.textContent = "";
+                lockScreen.style.display = "none";
+                anniversaryScreen.style.display = "block";
+                updateCounter();
+                requestAnimationFrame(initScratchCard);
+            } else {
+                hintText.textContent = "24.5.2022 လို့ ရိုက်ထည့်ပေးပါ။";
+                passcodeInput.classList.remove("shake");
+                void passcodeInput.offsetWidth;
+                passcodeInput.classList.add("shake");
+            }
+        }
+
+        unlockBtn.addEventListener("click", unlockPage);
+        passcodeInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") unlockPage();
+        });
+
+        canvas.addEventListener("pointerdown", (e) => {
+            isScratching = true;
+            canvas.setPointerCapture(e.pointerId);
+            scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener("pointermove", (e) => {
+            if (!isScratching) return;
+            scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener("pointerup", () => { isScratching = false; });
+        canvas.addEventListener("pointercancel", () => { isScratching = false; });
+
+        resetScratchBtn.addEventListener("click", initScratchCard);
+        lockAgainBtn.addEventListener("click", () => {
+            passcodeInput.value = "";
+            anniversaryScreen.style.display = "none";
+            lockScreen.style.display = "block";
+        });
+
+        window.addEventListener("resize", () => {
+            if (anniversaryScreen.style.display === "block") {
+                initScratchCard();
+            }
+        });
+    </script>
+</body>
+</html>
